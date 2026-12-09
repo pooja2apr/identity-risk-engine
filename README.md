@@ -114,22 +114,47 @@ identity-risk-engine/
 
 ## Database Setup
 
-Create a MySQL database named:
+Create the MySQL database and tables using the SQL scripts provided in the `database` directory.
+
+### 1. Create the database and tables
+
+Run the following script in MySQL Workbench:
 
 ```sql
-CREATE DATABASE identity_risk_engine;
+SOURCE path/to/identity-risk-engine/database/schema.sql;
 ```
 
-The application uses three main tables:
+Alternatively, open `database/schema.sql` in MySQL Workbench and execute the script.
 
-- **users:** Stores user information and their normal login locations.
-- **login_events:** Stores submitted login event details.
-- **risk_assessments:** Stores risk scores, decisions and assessment reasons.
+This creates:
 
-The database tables use InnoDB to support transactions.
+- `users`
+- `login_events`
+- `risk_assessments`
 
-Add your local database credentials to a `.env` file using `.env.example` as a reference.
+All tables use the InnoDB storage engine and include the required primary and foreign key constraints.
 
+### 2. Insert demo users
+
+Execute `database/seed.sql` in MySQL Workbench.
+
+The script inserts three fictional users:
+
+| Name | Email | Department | Normal location |
+|---|---|---|---|
+| Alice Sharma | alice@example.com | Finance | Pune |
+| Rahul Mehta | rahul@example.com | Engineering | Mumbai |
+| Neha Singh | neha@example.com | HR | Pune |
+
+The seed script uses `INSERT IGNORE` to avoid duplicate-email errors when run more than once.
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Update the database credentials to match your local MySQL configuration.
+
+**Note:** Never commit your actual `.env` file or database credentials to GitHub.
 ## Installation
 
 Clone the repository:
