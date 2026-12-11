@@ -290,6 +290,46 @@ The test coverage includes:
 
 **Current test status:** 16 tests passing across 4 test suites.
 
+## Postman API Collection
+
+A Postman collection is included in the `postman` directory to make it easy to test the Identity Risk Engine APIs.
+
+### Import the collection
+
+1. Open Postman.
+2. Click **Import**.
+3. Select `postman/Identity-Risk-Engine-API.postman_collection.json`.
+4. Import the collection.
+
+### Run the API
+
+Start the backend server:
+
+```bash
+npm run dev
+```
+
+The API runs locally at:
+
+`http://localhost:5000`
+
+Make sure MySQL is running and the database is configured before sending requests.
+
+### Included API requests
+
+The collection includes requests for:
+
+- Health check
+- Retrieve users
+- Submit login events
+- Retrieve assessment history
+- Filter assessments by decision
+- Filter assessments by user
+- Retrieve assessment summary
+- Paginated assessment history
+
+The login-event request includes a sample high-risk scenario that demonstrates how the engine calculates risk and returns an ALLOW, CHALLENGE, or BLOCK recommendation.
+
 ## Important Scope and Limitations
 
 This project currently evaluates simulated login events submitted through its REST API.
