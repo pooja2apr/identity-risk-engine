@@ -330,19 +330,6 @@ The collection includes requests for:
 
 The login-event request includes a sample high-risk scenario that demonstrates how the engine calculates risk and returns an ALLOW, CHALLENGE, or BLOCK recommendation.
 
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Simulated Login Event] --> B[Node.js + Express API]
-    B --> C[Risk Assessment Engine]
-    C --> D[Calculate Risk Score]
-    D --> E[MySQL Database]
-    E --> F[Risk Decision]
-    F --> G[ALLOW]
-    F --> H[CHALLENGE]
-    F --> I[BLOCK]
-
 ## Important Scope and Limitations
 
 This project currently evaluates simulated login events submitted through its REST API.
